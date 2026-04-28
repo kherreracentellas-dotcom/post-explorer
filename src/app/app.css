@@ -1,0 +1,63 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.app-header {
+  text-align: center;
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #2196F3;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: #2196F3;
+}
+
+.app-header p {
+  color: #666;
+  margin: 0.5rem 0 0;
+}
+
+.app-main {
+  display: flex;
+  flex: 1;
+  gap: 2rem;
+  overflow: hidden;
+}
+
+.sidebar {
+  flex: 0 0 350px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto; /* Permite hacer scroll en la columna de detalles */
+  padding-right: 10px; /* Espacio para la barra de scroll */
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    flex-direction: column;
+    overflow: auto;
+  }
+  
+  .sidebar {
+    flex: none;
+    height: 400px;
+  }
+  
+  .content {
+    flex: none;
+    min-height: 400px;
+  }
+}

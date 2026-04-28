@@ -1,0 +1,68 @@
+<div class="post-detail-container">
+  <div *ngIf="!post" class="empty-state">
+    <div class="icon">📄</div>
+    <p>Selecciona un post de la lista para ver sus detalles</p>
+  </div>
+
+  <div *ngIf="post" class="detail-card">
+    <div class="card-header">
+      <span class="badge">Post #{{ post.id }}</span>
+      <span class="badge user-badge">
+        {{ post.userName ? 'Autor: ' + post.userName : 'Usuario #' + post.userId }}
+      </span>
+    </div>
+    
+    <h2 class="detail-title">{{ post.title }}</h2>
+    
+    <div class="divider"></div>
+    
+    <div class="detail-body">
+      <p>{{ post.body }}</p>
+    </div>
+
+    <!-- Sección de comentarios -->
+    <div class="comments-section">
+      <h3>Comentarios ({{ comments.length }})</h3>
+      
+      <div class="comments-list">
+        <div class="comment-item" *ngFor="let comment of comments">
+          <div class="comment-header">
+            <strong>{{ comment.name }}</strong>
+            <span class="comment-email">{{ comment.email }}</span>
+          </div>
+          <p class="comment-body">{{ comment.body }}</p>
+        </div>
+      </div>
+
+      <!-- Formulario para nuevo comentario -->
+      <div class="add-comment-form">
+        <h4>Añadir un comentario</h4>
+        <form (ngSubmit)="addComment()">
+          <div class="form-group">
+            <input 
+              type="text" 
+              name="newCommentName" 
+              [(ngModel)]="newCommentName" 
+              placeholder="Tu nombre" 
+              required
+              [disabled]="isSubmittingComment"
+            >
+          </div>
+          <div class="form-group">
+            <textarea 
+              name="newCommentBody" 
+              [(ngModel)]="newCommentBody" 
+              placeholder="Escribe tu comentario..." 
+              rows="2" 
+              required
+              [disabled]="isSubmittingComment"
+            ></textarea>
+          </div>
+          <button type="submit" [disabled]="!newCommentName || !newCommentBody || isSubmittingComment" class="submit-comment-btn">
+            {{ isSubmittingComment ? 'Enviando...' : 'Comentar' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

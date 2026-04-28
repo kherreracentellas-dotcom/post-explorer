@@ -1,0 +1,17 @@
+<div class="post-list-container">
+  <h2>Posts Recientes</h2>
+  
+  <div *ngIf="posts.length === 0" class="loading">
+    Cargando posts...
+  </div>
+
+  <ul class="post-list" *ngIf="posts.length > 0">
+    <li *ngFor="let post of posts" 
+        class="post-item" 
+        [class.active]="post.id === selectedPostId"
+        (click)="selectPost(post)">
+      <span class="post-id">#{{ post.id }}</span>
+      <span class="post-title">{{ post.title }}</span>
+    </li>
+  </ul>
+</div>

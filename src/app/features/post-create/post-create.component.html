@@ -1,0 +1,47 @@
+<div class="create-post-container">
+  <h3>Crear Nuevo Post</h3>
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="userName">Autor</label>
+      <input 
+        type="text" 
+        id="userName" 
+        name="userName" 
+        [(ngModel)]="userName" 
+        required 
+        placeholder="Ej: John Doe"
+        [disabled]="isSubmitting"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="title">Título</label>
+      <input 
+        type="text" 
+        id="title" 
+        name="title" 
+        [(ngModel)]="title" 
+        required 
+        placeholder="Escribe un título..."
+        [disabled]="isSubmitting"
+      >
+    </div>
+    
+    <div class="form-group">
+      <label for="body">Contenido</label>
+      <textarea 
+        id="body" 
+        name="body" 
+        [(ngModel)]="body" 
+        required 
+        placeholder="Escribe el contenido del post..."
+        rows="3"
+        [disabled]="isSubmitting"
+      ></textarea>
+    </div>
+    
+    <button type="submit" [disabled]="!title || !body || !userName || isSubmitting" class="submit-btn">
+      {{ isSubmitting ? 'Publicando...' : 'Publicar Post' }}
+    </button>
+  </form>
+</div>

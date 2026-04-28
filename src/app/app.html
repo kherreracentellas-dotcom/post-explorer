@@ -1,0 +1,29 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>Explorador de Publicaciones</h1>
+    <p>Publicaciones con Angular & API JSONPlaceholder</p>   
+    <p>Taller 2: Aplicaciones Web</p>
+    <p>Alumno: Jorge Kevin Herrera Centellas</p>
+
+  </header>
+
+  <main class="app-main">
+    <aside class="sidebar">
+      <app-post-create 
+        (postCreated)="onPostCreated($event)">
+      </app-post-create>
+      
+      <app-post-list 
+        [posts]="posts" 
+        (postSelected)="onPostSelected($event)">
+      </app-post-list>
+    </aside>
+
+    <!-- Detalle del post -->
+    <section class="content">
+      <app-post-detail 
+        [post]="selectedPost">
+      </app-post-detail>
+    </section>
+  </main>
+</div>
